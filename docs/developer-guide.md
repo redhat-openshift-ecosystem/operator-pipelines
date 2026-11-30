@@ -300,6 +300,15 @@ It will add all the Tekton resources used across all the pipelines.
 oc apply -R -f ansible/roles/operator-pipeline/templates/openshift
 ```
 
+> **Important:** `oc apply` does not render Ansible variables. The Task
+> manifests must therefore be plain Kubernetes YAML. Use the Tekton
+> `$(params.<name>)` form for values that change between environments. Do not
+> put `{{ ... }}` placeholders in a step image. The cluster keeps the literal
+> text and the pod fails with `invalid reference format`. Only the deployment
+> through the `operator-pipeline` Ansible role renders the manifests with
+> `lookup('template', ...)`. `tests/test_pipeline_manifests.py` checks these
+> rules.
+
 ## Making Changes to the Pipeline Image
 
 ### Dependency

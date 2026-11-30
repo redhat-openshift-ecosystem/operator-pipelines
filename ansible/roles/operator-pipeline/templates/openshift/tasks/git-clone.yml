@@ -101,6 +101,11 @@ spec:
         the gitInitImage param with an image containing custom user configuration.
       type: string
       default: "/home/git"
+    - name: pipeline_image
+      description: |
+        An image of operator-pipeline-images. It provides git-lfs and is used by
+        the fetch-lfs step to download Git LFS objects.
+      type: string
   results:
     - name: commit
       description: The precise commit SHA that was fetched by this Task.
@@ -219,7 +224,7 @@ spec:
         printf "%s" "${PARAM_URL}" > "$(results.url.path)"
 
     - name: fetch-lfs
-      image: "{{ operator_pipeline_image_pull_spec }}"
+      image: "$(params.pipeline_image)"
       workingDir: $(workspaces.output.path)/$(params.subdirectory)
       env:
         - name: WORKSPACE_SSH_DIRECTORY_BOUND
