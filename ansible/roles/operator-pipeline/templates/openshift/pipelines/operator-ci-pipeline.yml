@@ -106,6 +106,8 @@ spec:
           value: $(params.git_branch)
         - name: gitInitImage
           value: $(params.gitInitImage)
+        - name: pipeline_image
+          value: "$(params.pipeline_image)"
       workspaces:
         - name: output
           workspace: pipeline

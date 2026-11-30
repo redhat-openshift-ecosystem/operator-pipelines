@@ -272,6 +272,8 @@ spec:
           value: "$(tasks.resolve-sparse-dirs.results.sparse_dirs)"
         - name: gitInitImage
           value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:56e27c58ded3b0d8aab1a585ef55aa543f7cf78f36060086fec00d0a1c42bc18
+        - name: pipeline_image
+          value: "$(params.pipeline_image)"
       workspaces:
         - name: output
           workspace: repository
@@ -295,6 +297,8 @@ spec:
           value: "$(tasks.resolve-sparse-dirs.results.sparse_dirs)"
         - name: gitInitImage
           value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:56e27c58ded3b0d8aab1a585ef55aa543f7cf78f36060086fec00d0a1c42bc18
+        - name: pipeline_image
+          value: "$(params.pipeline_image)"
       workspaces:
         - name: output
           workspace: repository
