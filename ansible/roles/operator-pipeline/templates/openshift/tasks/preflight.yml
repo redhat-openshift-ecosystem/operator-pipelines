@@ -13,12 +13,6 @@ spec:
       description: The Operator index image which includes the bundle
     - name: bundle_image
       description: The Operator bundle image under test
-    - name: service_account
-      description: The service account for the preflight config
-      default: "default"
-    - name: namespace
-      description: The namespace for the preflight config
-      default: "default"
     - name: log_level
       description: Preflight logging level
       default: trace
@@ -72,10 +66,6 @@ spec:
       env:
         - name: PFLT_INDEXIMAGE
           value: $(params.bundle_index_image)
-        - name: PFLT_SERVICEACCOUNT
-          value: $(params.service_account)
-        - name: PFLT_NAMESPACE
-          value: $(params.namespace)
         - name: PFLT_LOGFILE
           value: preflight.log
         - name: PFLT_ARTIFACTS

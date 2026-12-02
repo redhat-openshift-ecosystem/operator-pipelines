@@ -12,8 +12,6 @@ from operatorcert.utils import SplitArgs
 LOGGER = logging.getLogger("operator-cert")
 
 COMMUNITY_ALLOWED_TESTS = [
-    "ScorecardBasicSpecCheck",
-    "ScorecardOlmSuiteCheck",
     "DeployableByOLM",
 ]
 
