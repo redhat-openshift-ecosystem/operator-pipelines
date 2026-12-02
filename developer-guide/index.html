@@ -15,7 +15,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1429,6 +1429,16 @@ for the certification project under test.</p>
 It will add all the Tekton resources used across all the pipelines.</p>
 <pre><code class="language-bash">oc apply -R -f ansible/roles/operator-pipeline/templates/openshift
 </code></pre>
+<blockquote>
+<p><strong>Important:</strong> <code>oc apply</code> does not render Ansible variables. The Task
+manifests must therefore be plain Kubernetes YAML. Use the Tekton
+<code>$(params.&lt;name&gt;)</code> form for values that change between environments. Do not
+put <code>{{ ... }}</code> placeholders in a step image. The cluster keeps the literal
+text and the pod fails with <code>invalid reference format</code>. Only the deployment
+through the <code>operator-pipeline</code> Ansible role renders the manifests with
+<code>lookup('template', ...)</code>. <code>tests/test_pipeline_manifests.py</code> checks these
+rules.</p>
+</blockquote>
 <h2 id="making-changes-to-the-pipeline-image">Making Changes to the Pipeline Image</h2>
 <h3 id="dependency">Dependency</h3>
 <p>Operator pipelines project is configured to automatically manage Python
