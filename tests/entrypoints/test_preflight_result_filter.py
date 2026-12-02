@@ -114,7 +114,7 @@ def test_main(
             {
                 "results": {
                     "passed": [{"name": COMMUNITY_ALLOWED_TESTS[0]}],
-                    "failed": [{"name": "foo"}, {"name": COMMUNITY_ALLOWED_TESTS[1]}],
+                    "failed": [{"name": "foo"}],
                 },
                 "passed": False,
             },
@@ -122,7 +122,7 @@ def test_main(
             {
                 "results": {
                     "passed": [{"name": COMMUNITY_ALLOWED_TESTS[0]}],
-                    "failed": [{"name": "foo"}, {"name": COMMUNITY_ALLOWED_TESTS[1]}],
+                    "failed": [{"name": "foo"}],
                 },
                 "passed": False,
             },

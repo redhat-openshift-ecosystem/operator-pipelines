@@ -36,12 +36,6 @@ spec:
     - name: image_namespace
       default: $(context.pipelineRun.namespace)
       description: The namespace/organization all built images will be pushed to.
-    - name: preflight_namespace
-      default: $(context.pipelineRun.namespace)
-      description: The namespace to use when running Preflight
-    - name: preflight_service_account
-      default: default
-      description: The service account to use when running Preflight
     - name: pin_digests
       description: Set to "true" to automatically generate the relatedImages
         section of the ClusterServiceVersion for you. If changes are made, the
@@ -341,10 +335,6 @@ spec:
           value: "$(params.registry)/$(params.image_namespace)/$(tasks.bundle-path-validation.results.package_name)-index:v$(tasks.get-supported-versions.results.max_supported_ocp_version)-$(tasks.bundle-path-validation.results.bundle_version)"
         - name: bundle_image
           value: *bundleImage
-        - name: namespace
-          value: "$(params.preflight_namespace)"
-        - name: service_account
-          value: "$(params.preflight_service_account)"
         - name: cert_project_id
           value: "$(tasks.certification-project-check.results.certification_project_id)"
         - name: kubeconfig_secret_name
