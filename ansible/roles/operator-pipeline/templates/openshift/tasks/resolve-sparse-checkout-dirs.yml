@@ -8,8 +8,11 @@ spec:
     Queries the GitHub pull request for changed files and computes the
     minimal set of directories needed for a sparse checkout. This allows
     the pipeline to clone only the affected operator and catalog
-    directories plus shared resources (config.yaml) instead of the
-    entire repository.
+    directories plus shared resources (.gitattributes and config.yaml)
+    instead of the entire repository. PRs without operator or catalog
+    paths result in a sparse checkout of .gitattributes and config.yaml
+    only; an empty operators/ directory is created by the tasks that
+    need it.
   params:
     - name: pipeline_image
       description: The common pipeline image.
@@ -30,8 +33,8 @@ spec:
     - name: sparse_dirs
       description: >-
         Comma-separated list of directories for sparse checkout.
-        Always includes config.yaml; dynamically adds
-        operators/<name> for each affected operator and
+        Always includes .gitattributes and config.yaml; dynamically
+        adds operators/<name> for each affected operator and
         catalogs/<version> for each affected catalog.
 
   steps:
@@ -70,13 +73,11 @@ spec:
         DIRS[".gitattributes"]=1
         DIRS["config.yaml"]=1
         NEED_ALL_CATALOGS=false
-        HAS_OPERATOR_DIR=false
 
         while IFS=$'\t' read -r status filepath; do
           if [[ "$filepath" == operators/* ]]; then
             dir=$(echo "$filepath" | cut -d'/' -f1,2)
             DIRS["$dir"]=1
-            HAS_OPERATOR_DIR=true
             if [[ "$status" == "removed" ]]; then
               NEED_ALL_CATALOGS=true
             fi
@@ -87,15 +88,10 @@ spec:
               operator=$(echo "$filepath" | cut -d'/' -f3)
               # Catalog validation also reads the operator's ci.yaml.
               DIRS["operators/$operator"]=1
-              HAS_OPERATOR_DIR=true
             fi
           fi
         done <<< "$ALL_FILES"
 
-        # Keep a valid repository shape for PRs without an operator path.
-        if [[ "$HAS_OPERATOR_DIR" == "false" ]]; then
-          DIRS["operators"]=1
-        fi
         # Deletion checks scan all current catalogs for bundle references.
         if [[ "$NEED_ALL_CATALOGS" == "true" ]]; then
           DIRS["catalogs"]=1

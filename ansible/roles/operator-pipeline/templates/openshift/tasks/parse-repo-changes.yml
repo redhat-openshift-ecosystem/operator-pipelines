@@ -67,6 +67,10 @@ spec:
         #! /usr/bin/env bash
         set -xe
 
+        # Ensure the sparse checkouts have a top-level operators/ directory so
+        # Repo.probe() passes for PRs without operator paths.
+        mkdir -p "$(workspaces.pr.path)/operators" "$(workspaces.base.path)/operators"
+
         detect-changed-operators \
           --repo-path="$(workspaces.pr.path)" \
           --base-repo-path="$(workspaces.base.path)" \
