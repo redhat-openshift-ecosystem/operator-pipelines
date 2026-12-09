@@ -64,6 +64,10 @@ spec:
         #! /usr/bin/env bash
         set -e
 
+        # Ensure the sparse checkout has a top-level operators/ directory so
+        # Repo.probe() passes for PRs without operator paths.
+        mkdir -p "$(workspaces.source.path)/operators"
+
         OCP_VERSIONS_OUTPUT_FILE="./ocp_versions.json"
 
         if [ -n "$(params.bundle_path)" ] ; then
