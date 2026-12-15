@@ -64,6 +64,7 @@
         dispatcher-config.yml: "{{ lookup('template', operator_pipeline_webhook_dispatcher_config_file) }}"
 
 - name: Create oauth-proxy cookie secret
+  no_log: true
   kubernetes.core.k8s:
     state: present
     apply: true
